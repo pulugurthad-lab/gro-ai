@@ -36,7 +36,8 @@ export async function onRequestPost({ request, env }) {
       }
     });
   } catch (err) {
-  return Response.json({
-    error: 'DB Error: ' + (err?.message || String(err)) + ' | Has DB: ' + Boolean(env.DB)
-  }, { status: 500 });
+    return Response.json({
+      error: 'DB Error: ' + (err?.message || String(err)) + ' | Has DB: ' + Boolean(env.DB)
+    }, { status: 500 });
+  }
 }
