@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gro.ai — Unlimited AI Talking Photos, 60s Shorts & Creator Studio</title>
+  <meta name="description" content="Turn any photo into a natural talking 60-second YouTube Short or Instagram Reel. Unlimited videos, AI background changer, thumbnails & 4K wallpapers for ₹399/mo or ₹1,299/yr with zero credits." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gro.ai/" />
+
+  <!-- Open Graph & Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="gro.ai" />
+  <meta property="og:title" content="gro.ai — Unlimited AI Talking Photos & 60s Shorts Studio" />
+  <meta property="og:description" content="Upload one photo, type your script, swap backgrounds, and export unlimited 60s Shorts & Reels. No credits—flat ₹399/mo or ₹1,299/yr." />
+  <meta property="og:url" content="https://gro.ai/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- JSON-LD Structured Data for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "gro.ai",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "description": "Unlimited AI talking photo video generator for 60-second YouTube Shorts and Instagram Reels, AI background changer, and thumbnail creator.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Monthly Unlimited Plan",
+        "price": "399",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "name": "Yearly Unlimited Pass",
+        "price": "1299",
+        "priceCurrency": "INR"
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; scroll-behavior: smooth; }
+    .glass-nav { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+    .soft-shadow { box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06); }
+    @keyframes wave { 0%, 100% { height: 6px; } 50% { height: 24px; } }
+    .wave-bar { animation: wave 0.8s ease-in-out infinite; }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+    .paused-wave .wave-bar { animation-play-state: paused; height: 6px !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-lg">g</div>
+        <span class="font-bold text-xl tracking-tight text-slate-900">gro<span class="text-indigo-600">.ai</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#studio" class="hover:text-slate-900 transition">Creator Studio</a>
+        <a href="#features" class="hover:text-slate-900 transition">Features</a>
+        <a href="#pricing" class="hover:text-slate-900 transition">Zero-Credit Plans</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <span id="plan-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span> Free Preview
+        </span>
+        <button id="auth-btn" onclick="openAuthModal()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium transition">
+          Sign In
+        </button>
+        <button onclick="startSubscription('yearly')" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition shadow-sm">
+          Go Unlimited
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pt-16 pb-12 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-6">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      Zero Credits • Server-Secured • Unlimited 60s Exports
+    </div>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-5">
+      Turn any photo into a <span class="text-indigo-600">talking 60s Short</span> in seconds.
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+      Upload your photo, type your script, swap backgrounds, and design YouTube thumbnails or 4K wallpapers. One flat subscription—generate unlimited videos every single day.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <a href="#studio" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+        <i data-lucide="play-circle" class="w-4 h-4"></i> Open Creator Studio
+      </a>
+      <a href="#pricing" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold text-sm transition">
+        ₹399/mo or ₹1,299/yr Unlimited
+      </a>
+    </div>
+  </section>
+
+  <!-- Creator Studio -->
+  <section id="studio" class="py-10 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="bg-white rounded-2xl border border-slate-200/90 soft-shadow overflow-hidden">
+      <div class="border-b border-slate-200 bg-slate-50/70 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2 bg-slate-200/70 p-1 rounded-xl">
+          <button onclick="switchTab('talking')" id="tab-talking" class="studio-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center gap-2">
+            <i data-lucide="mic" class="w-4 h-4 text-indigo-600"></i> Talking Photo (60s)
+          </button>
+          <button onclick="switchTab('bg')" id="tab-bg" class="studio-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4"></i> BG Changer
+          </button>
+          <button onclick="switchTab('design')" id="tab-design" class="studio-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
+            <i data-lucide="image" class="w-4 h-4"></i> Thumbnails & Wallpapers
+          </button>
+        </div>
+        <div class="text-xs text-slate-500 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>9:16 Shorts & Reels • 1080p Full HD</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: Talking Photo -->
+      <div id="panel-talking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6">
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">1. Choose or Upload Presenter Photo</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="selectAvatar('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80', 'Aanya')" class="ring-2 ring-indigo-600 rounded-xl p-1 bg-slate-50">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Aanya" class="w-12 h-12 rounded-lg object-cover">
+              </button>
+              <button onclick="selectAvatar('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80', 'Rohan')" class="rounded-xl p-1 bg-slate-50 hover:ring-2 hover:ring-slate-300">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Rohan" class="w-12 h-12 rounded-lg object-cover">
+              </button>
+              <label class="cursor-pointer flex items-center gap-2 px-4 py-3 rounded-xl border border-dashed border-slate-300 hover:border-indigo-500 hover:bg-indigo-50/40 text-xs font-medium text-slate-700 transition">
+                <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i>
+                <span>Upload Your Photo</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">2. Natural Voice & Accent</label>
+              <select id="voice-select" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800">
+                <option>Indian English — Warm & Expressive</option>
+                <option>Hindi + English (Hinglish) — Energetic</option>
+                <option>US English — Crisp Storyteller</option>
+                <option>Telugu / Tamil / Hindi Multilingual</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">3. Duration</label>
+              <select class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800">
+                <option>60 Seconds (YouTube Shorts / IG Reels)</option>
+                <option>30 Seconds (Hook + Value)</option>
+                <option>15 Seconds (Quick Teaser)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">4. Script</label>
+              <button onclick="generateHook()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> AI Viral Hook
+              </button>
+            </div>
+            <textarea id="script-input" rows="3" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-800">Stop wasting money on expensive AI credits! With gro.ai, upload one photo and generate unlimited 60-second talking Shorts every single day.</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="renderTalkingPreview()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition flex items-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i> Preview Lip-Sync
+            </button>
+            <button onclick="triggerProtectedRender('talking_video')" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i> Render & Export 1080p MP4
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-100/80 rounded-2xl p-6 border border-slate-200/70">
+          <div class="relative w-[250px] h-[440px] rounded-[28px] bg-slate-900 overflow-hidden shadow-xl border-4 border-slate-800">
+            <img id="preview-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Talking Preview" class="w-full h-full object-cover opacity-95">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-[11px] text-white/90">
+              <span class="px-2 py-0.5 rounded-full bg-black/50 font-medium">9:16 Shorts</span>
+              <span id="lip-status" class="px-2 py-0.5 rounded-full bg-emerald-500/90 text-white font-semibold">Ready</span>
+            </div>
+            <div class="absolute bottom-14 left-3 right-3 text-center">
+              <span id="caption-box" class="inline-block px-3 py-1.5 rounded-lg bg-black/75 text-white text-xs font-bold leading-snug">
+                "Stop wasting money on expensive AI credits!"
+              </span>
+            </div>
+            <div id="audio-wave" class="paused-wave absolute bottom-4 left-0 right-0 flex items-center justify-center gap-1 h-6">
+              <span class="wave-bar w-1 bg-indigo-400 rounded-full"></span>
+              <span class="wave-bar w-1 bg-white rounded-full"></span>
+              <span class="wave-bar w-1 bg-indigo-400 rounded-full"></span>
+              <span class="wave-bar w-1 bg-white rounded-full"></span>
+              <span class="wave-bar w-1 bg-indigo-400 rounded-full"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BG Changer -->
+      <div id="panel-bg" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 p-6">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="setBgScene('linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%)', 'Clean Daylight Studio')" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-500 text-left bg-slate-50">
+              <div class="text-xs font-bold text-slate-900">Clean Daylight Studio</div>
+              <div class="text-[11px] text-slate-500">Minimal creator backdrop</div>
+            </button>
+            <button onclick="setBgScene('linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', 'Podcast Acoustic Room')" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-500 text-left bg-slate-50">
+              <div class="text-xs font-bold text-slate-900">Podcast Acoustic Room</div>
+              <div class="text-[11px] text-slate-500">Warm studio depth blur</div>
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <input id="custom-bg-prompt" type="text" placeholder="Describe custom background scene..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
+            <button onclick="applyCustomBg()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">Apply</button>
+          </div>
+          <button onclick="triggerProtectedRender('bg_swap')" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Export Clean Cutout
+          </button>
+        </div>
+        <div class="lg:col-span-6 flex items-center justify-center bg-slate-100 rounded-2xl p-6 border border-slate-200">
+          <div id="bg-stage" style="background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);" class="w-full h-72 rounded-2xl flex flex-col items-center justify-center border border-slate-200">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Subject" class="w-36 h-36 rounded-full object-cover border-4 border-white shadow-md">
+            <span id="bg-label" class="mt-3 px-3 py-1 rounded-full bg-white/90 text-slate-800 text-xs font-semibold">Clean Daylight Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Thumbnails & Wallpapers -->
+      <div id="panel-design" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 p-6">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setDesignRatio('aspect-video', 'YouTube Thumbnail (16:9)')" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold">16:9 Thumb</button>
+            <button onclick="setDesignRatio('aspect-[9/16] max-w-[200px]', '4K Mobile Wallpaper (9:16)')" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold">9:16 Wallpaper</button>
+            <button onclick="setDesignRatio('aspect-square max-w-[260px]', 'Instagram Post (1:1)')" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold">1:1 Social</button>
+          </div>
+          <input id="design-title-input" oninput="updateDesignCanvas()" type="text" value="HOW I GREW 100K IN 30 DAYS" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold">
+          <input id="design-badge-input" oninput="updateDesignCanvas()" type="text" value="NO CREDITS NEEDED" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
+          <button onclick="triggerProtectedRender('graphic_4k')" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Export 4K Graphic
+          </button>
+        </div>
+        <div class="lg:col-span-7 flex flex-col items-center justify-center bg-slate-100 rounded-2xl p-6 border border-slate-200">
+          <div id="design-canvas" class="w-full aspect-video rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 flex flex-col justify-between text-white shadow-lg">
+            <div class="flex items-center justify-between">
+              <span id="design-badge-out" class="px-2.5 py-1 rounded-md bg-indigo-500 text-[11px] font-bold uppercase">NO CREDITS NEEDED</span>
+              <span class="text-xs text-slate-300 font-medium">gro.ai</span>
+            </div>
+            <div>
+              <h3 id="design-title-out" class="text-2xl sm:text-3xl font-extrabold leading-tight">HOW I GREW 100K IN 30 DAYS</h3>
+              <p id="design-ratio-label" class="text-xs text-slate-300 mt-2">YouTube Thumbnail (16:9)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Simple, Zero-Credit Plans</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2">Verified via Razorpay UPI AutoPay, Cards & NetBanking. Unlimited exports.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-7 soft-shadow flex flex-col justify-between">
+        <div>
+          <div class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Monthly Unlimited</div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-slate-900">₹399</span>
+            <span class="text-sm text-slate-500">/ month</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Unlimited 60s Talking Photo Videos</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Unlimited AI Wallpapers & Thumbnails</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Unlimited Background Swaps</li>
+          </ul>
+        </div>
+        <button onclick="startSubscription('monthly')" class="mt-8 w-full py-3 rounded-xl border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-semibold text-sm transition">
+          Subscribe Monthly — ₹399
+        </button>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-7 shadow-xl flex flex-col justify-between relative">
+        <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-indigo-500 text-white text-[11px] font-bold uppercase">Save 73%</span>
+        <div>
+          <div class="text-sm font-semibold text-indigo-300 uppercase tracking-wider">Yearly Unlimited Pass</div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-white">₹1,299</span>
+            <span class="text-sm text-slate-400">/ year</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-slate-200">
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Everything in Monthly Unlimited</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Priority Fast Video Rendering</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> 4K Wallpaper & Thumbnail Upscaling</li>
+          </ul>
+        </div>
+        <button onclick="startSubscription('yearly')" class="mt-8 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
+          Get Yearly Pass — ₹1,299
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with Legal & SEO Links -->
+  <footer class="border-t border-slate-200 py-8 px-4 text-center text-xs text-slate-500 space-y-2">
+    <div class="flex items-center justify-center gap-6 font-medium text-slate-600">
+      <a href="/privacy.html" class="hover:text-slate-900">Privacy Policy (DPDP)</a>
+      <a href="/terms.html" class="hover:text-slate-900">Terms of Service</a>
+      <a href="/sitemap.xml" class="hover:text-slate-900">Sitemap</a>
+    </div>
+    <p>© 2026 gro.ai — Unlimited AI Video, Talking Photos & Design Studio for Creators.</p>
+  </footer>
+
+  <!-- Auth Modal (Sign In / Create Account) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <span id="auth-modal-title" class="font-bold text-slate-900">Sign in to gro.ai</span>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="mt-4 space-y-3">
+        <input id="auth-email" type="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm">
+        <input id="auth-password" type="password" placeholder="Password (min 8 characters)" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm">
+        <button onclick="submitAuth('login')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Sign In</button>
+        <button onclick="submitAuth('register')" class="w-full py-2.5 rounded-xl border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-50">Create Free Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg">
+    <i data-lucide="info" class="w-4 h-4 text-indigo-400"></i>
+    <span id="toast-msg">Status</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    let currentUser = null;
+
+    async function refreshSession() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (data.authenticated) {
+          currentUser = data.user;
+          document.getElementById('auth-btn').textContent = data.user.email.split('@')[0];
+          const badge = document.getElementById('plan-badge');
+          if (data.user.isPro) {
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Unlimited Pro';
+            badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+          }
+        }
+      } catch (e) {}
+    }
+    refreshSession();
+
+    function openAuthModal() { document.getElementById('auth-modal').classList.replace('hidden', 'flex'); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.replace('flex', 'hidden'); }
+
+    async function submitAuth(mode) {
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const res = await fetch('/api/auth/' + mode, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast(data.error || 'Authentication failed');
+      currentUser = data.user;
+      closeAuthModal();
+      refreshSession();
+      showToast('Signed in as ' + currentUser.email);
+    }
+
+    async function startSubscription(plan) {
+      if (!currentUser) {
+        openAuthModal();
+        return showToast('Sign in or create an account first to activate Unlimited.');
+      }
+      const res = await fetch('/api/billing/create-subscription', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast(data.error || 'Payment initialization failed');
+
+      const rzp = new Razorpay({
+        key: data.razorpay_key_id,
+        subscription_id: data.subscription_id,
+        name: 'gro.ai',
+        description: plan === 'yearly' ? 'Yearly Unlimited Pass (₹1,299/yr)' : 'Monthly Unlimited Plan (₹399/mo)',
+        prefill: { email: data.user_email },
+        handler: function () {
+          showToast('Payment submitted! Activating Unlimited Pro...');
+          setTimeout(refreshSession, 2500);
+        }
+      });
+      rzp.open();
+    }
+
+    async function triggerProtectedRender(tool) {
+      const res = await fetch('/api/studio/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tool,
+          prompt: document.getElementById('script-input').value,
+          voice: document.getElementById('voice-select').value
+        })
+      });
+      const data = await res.json();
+      if (res.status === 403) {
+        showToast(data.error);
+        document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (!res.ok) return showToast(data.error || 'Render error');
+      showToast('Job ' + data.job_id + ': ' + data.message);
+    }
+
+    function switchTab(tab) {
+      ['talking', 'bg', 'design'].forEach(t => {
+        document.getElementById('panel-' + t).classList.add('hidden');
+        document.getElementById('panel-' + t).classList.remove('grid');
+        const btn = document.getElementById('tab-' + t);
+        btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm', 'font-semibold');
+        btn.classList.add('text-slate-600', 'font-medium');
+      });
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+      document.getElementById('panel-' + tab).classList.add('grid');
+      const active = document.getElementById('tab-' + tab);
+      active.classList.add('bg-white', 'text-slate-900', 'shadow-sm', 'font-semibold');
+      active.classList.remove('text-slate-600', 'font-medium');
+    }
+
+    function selectAvatar(url, name) { document.getElementById('preview-avatar-img').src = url; showToast('Selected: ' + name); }
+    function handlePhotoUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { document.getElementById('preview-avatar-img').src = ev.target.result; showToast('Photo loaded!'); };
+      r.readAsDataURL(f);
+    }
+    function generateHook() {
+      document.getElementById('script-input').value = "Stop paying per AI credit! Upload one photo on gro.ai and publish unlimited 60-second talking Shorts every day.";
+      showToast('Viral hook inserted!');
+    }
+    function renderTalkingPreview() {
+      const status = document.getElementById('lip-status');
+      const wave = document.getElementById('audio-wave');
+      status.textContent = 'Speaking...';
+      wave.classList.remove('paused-wave');
+      setTimeout(() => { status.textContent = 'Ready'; wave.classList.add('paused-wave'); }, 3500);
+    }
+    function setBgScene(grad, lbl) { document.getElementById('bg-stage').style.background = grad; document.getElementById('bg-label').textContent = lbl; }
+    function applyCustomBg() {
+      const v = document.getElementById('custom-bg-prompt').value.trim(); if (!v) return;
+      document.getElementById('bg-stage').style.background = 'linear-gradient(135deg, #f97316, #db2777, #312e81)';
+      document.getElementById('bg-label').textContent = 'AI Scene: ' + v;
+    }
+    function setDesignRatio(cls, lbl) {
+      document.getElementById('design-canvas').className = 'w-full rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 flex flex-col justify-between text-white shadow-lg ' + cls;
+      document.getElementById('design-ratio-label').textContent = lbl;
+    }
+    function updateDesignCanvas() {
+      document.getElementById('design-title-out').textContent = document.getElementById('design-title-input').value;
+      document.getElementById('design-badge-out').textContent = document.getElementById('design-badge-input').value;
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3500);
+    }
+  </script>
+</body>
+</html>
