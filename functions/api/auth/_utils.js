@@ -1,12 +1,7 @@
-// Shared cryptographic & session helpers for Cloudflare Pages Functions
 export async function hashPassword(password, saltHex) {
   const enc = new TextEncoder();
   const keyMaterial = await crypto.subtle.importKey(
-    'raw',
-    enc.encode(password),
-    'PBKDF2',
-    false,
-    ['deriveBits']
+    'raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']
   );
   const saltBytes = Uint8Array.from(saltHex.match(/.{1,2}/g).map(b => parseInt(b, 16)));
   const bits = await crypto.subtle.deriveBits(
@@ -34,9 +29,11 @@ export async function getAuthenticatedUser(request, env) {
   if (!token || !env.DB) return null;
   const now = Date.now();
   const session = await env.DB.prepare(
-    'SELECT s.user_id, u.email, u.plan, u.plan_expires_at FROM sessions s JOIN users u ON s.user_id = u.id WHERE s.token = ? AND s.expires_at > ?'
+    'SELECT s.user_id, u.email, u.plan, u.free_videos_used, u.plan_expires_at FROM sessions s JOIN users u ON s.user_id = u.id WHERE s.token = ? AND s.expires_at > ?'
   ).bind(token, now).first();
   if (!session) return null;
   const isPro = (session.plan === 'monthly' || session.plan === 'yearly') && session.plan_expires_at > now;
-  return { ...session, isPro };
+  const freeUsed = Number(session.free_videos_used || 0);
+  const freeRemaining = Math.max(0, 2 - freeUsed);
+  return { ...session, isPro, free_videos_used: freeUsed, freeRemaining };
 }

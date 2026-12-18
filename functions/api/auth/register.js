@@ -18,14 +18,17 @@ export async function onRequestPost({ request, env }) {
     const now = Date.now();
 
     await env.DB.prepare(
-      'INSERT INTO users (id, email, password_hash, salt, plan, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+      'INSERT INTO users (id, email, password_hash, salt, plan, free_videos_used, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)'
     ).bind(id, cleanEmail, passwordHash, salt, 'free', now).run();
 
     const token = randomHex(32);
     const expiresAt = now + 30 * 24 * 60 * 60 * 1000;
     await env.DB.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').bind(token, id, expiresAt).run();
 
-    return new Response(JSON.stringify({ ok: true, user: { id, email: cleanEmail, plan: 'free', isPro: false } }), {
+    return new Response(JSON.stringify({
+      ok: true,
+      user: { id, email: cleanEmail, plan: 'free', isPro: false, freeRemaining: 2 }
+    }), {
       status: 201,
       headers: {
         'Content-Type': 'application/json',
@@ -33,6 +36,6 @@ export async function onRequestPost({ request, env }) {
       }
     });
   } catch (err) {
-    return Response.json({ error: 'Server error during signup.' }, { status: 500 });
+    return Response.json({ error: 'Signup failed. Verify D1 schema.' }, { status: 500 });
   }
 }
