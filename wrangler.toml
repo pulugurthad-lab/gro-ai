@@ -1,12 +1,8 @@
-name = "gro-ai"
-main = "_worker.js"
-compatibility_date = "2026-12-01"
+name = "reelgenius-ai"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".next"
 
-[assets]
-directory = "./public"
-binding = "ASSETS"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "gro-ai-db"
-database_id = "246251a0-a3a8-480b-9419-07187a35dc88"
+[vars]
+NEXT_PUBLIC_APP_NAME = "ReelGenius AI"
+VIDEO_PROVIDER = "none"
