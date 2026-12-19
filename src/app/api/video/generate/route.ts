@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { dispatchVideoGeneration } from "@/lib/providers/videoAdapter";
 
+export const runtime = "edge";
+
 const schema = z.object({
   mode: z.enum([
     "home",

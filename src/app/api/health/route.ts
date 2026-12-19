@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getProviderConfig } from "@/lib/env";
 
+export const runtime = "edge";
+
 export async function GET() {
   const provider = getProviderConfig();
   return NextResponse.json({
